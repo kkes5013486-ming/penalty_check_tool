@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>計分懲罰檢查工具 — 安裝教學手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #ee4d2d;
+    --red-dark: #c73d20;
+    --red-light: #fff5f3;
+    --ink: #1a1a1a;
+    --ink-mid: #444;
+    --ink-soft: #777;
+    --ink-ghost: #bbb;
+    --line: #e8e0dc;
+    --bg: #faf8f6;
+    --white: #ffffff;
+    --green: #00b14f;
+    --yellow: #fff9c4;
+    --yellow-border: #f0d050;
+    --grey: #f5f5f5;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans TC', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.8; }
+
+  /* Hero */
+  .hero {
+    background: var(--red);
+    color: #fff;
+    padding: 40px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,.04) 40px, rgba(255,255,255,.04) 80px);
+  }
+  .hero h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .hero p {
+    font-size: 15px;
+    opacity: .88;
+    max-width: 540px;
+    margin: 0 auto;
+    position: relative;
+    line-height: 1.75;
+  }
+
+  /* Layout */
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Section labels — 全部統一大字加重 */
+  .section-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .num {
+    width: 28px; height: 28px;
+    background: var(--red); color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px; font-weight: 500; flex-shrink: 0;
+  }
+  .section-divider { height: 1.5px; background: var(--line); margin: 12px 0 28px; }
+
+  /* Pain box — 改為卡片風格對標工具一 */
+  .pain-section { margin-top: 52px; }
+  .pain-card {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 28px;
+    font-size: 15px;
+    color: var(--ink-mid);
+    line-height: 1.9;
+  }
+  .pain-card strong { color: var(--ink); }
+  .pain-card a { color: var(--red); text-decoration: underline; }
+  .pain-card a:hover { color: var(--red-dark); }
+
+  /* Tool overview */
+  .tool-overview {
+    margin-top: 48px;
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .tool-overview-header {
+    background: var(--ink); color: #fff;
+    padding: 14px 22px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .tool-row {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tool-row:last-child { border-bottom: none; }
+  .tool-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px; background: var(--red-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0; margin-top: 2px;
+  }
+  .tool-row-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .tool-row-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.65; }
+  .badge-rec {
+    display: inline-block; background: var(--red); color: #fff;
+    font-size: 10px; font-weight: 700; padding: 2px 8px;
+    border-radius: 4px; margin-left: 8px; vertical-align: middle;
+  }
+  .badge-opt {
+    display: inline-block; background: var(--grey); color: var(--ink-soft);
+    font-size: 10px; font-weight: 700; padding: 2px 8px;
+    border-radius: 4px; margin-left: 8px; vertical-align: middle;
+  }
+
+  /* Steps */
+  .steps-section { margin-top: 52px; }
+  .step { display: flex; gap: 20px; margin-bottom: 28px; position: relative; }
+  .step::before {
+    content: ''; position: absolute;
+    left: 17px; top: 40px; bottom: -28px;
+    width: 2px; background: var(--line);
+  }
+  .step:last-child::before { display: none; }
+  /* 圈圈數字：白底橘色，字放大 */
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--white); border: 2.5px solid var(--red);
+    color: var(--red);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 16px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; z-index: 1;
+  }
+  .step-body { flex: 1; padding-top: 6px; }
+  .step-title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .step-desc { font-size: 13.5px; color: var(--ink-mid); line-height: 1.7; }
+  .step-desc ol, .step-desc ul { padding-left: 20px; margin-top: 8px; }
+  .step-desc li { margin-bottom: 5px; }
+
+  code, .mono {
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    background: var(--grey); border: 1px solid var(--line);
+    border-radius: 4px; padding: 1px 6px; color: var(--red-dark);
+  }
+  a { color: var(--red); }
+  a:hover { color: var(--red-dark); }
+
+  .warn-box {
+    background: var(--yellow); border: 1.5px solid var(--yellow-border);
+    border-radius: 8px; padding: 13px 16px;
+    font-size: 13px; color: #7a6000; margin-top: 12px; line-height: 1.65;
+  }
+  .info-box {
+    background: var(--red-light); border: 1.5px solid #ffd0c0;
+    border-radius: 8px; padding: 13px 16px;
+    font-size: 13px; color: var(--ink-mid); margin-top: 12px; line-height: 1.65;
+  }
+
+  .dl-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red); color: #fff;
+    border-radius: 8px; padding: 10px 20px;
+    font-size: 13px; font-weight: 700;
+    text-decoration: none; margin-top: 12px;
+    transition: background .2s;
+  }
+  .dl-btn:hover { background: var(--red-dark); color: #fff; }
+
+  /* Apps Script menu mockup */
+  .menu-mockup {
+    background: #f8f9fa;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 14px;
+    font-size: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.1);
+  }
+  .menu-bar {
+    background: #fff;
+    border-bottom: 1px solid #dadce0;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    color: #3c4043;
+  }
+  .menu-item { padding: 4px 6px; border-radius: 3px; cursor: default; white-space: nowrap; }
+  .menu-item.active {
+    background: #e8f0fe;
+    color: #1a73e8;
+    font-weight: 500;
+  }
+  .menu-dropdown {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    padding: 4px 0;
+    margin-left: 4px;
+  }
+  .menu-dropdown-item {
+    padding: 7px 20px;
+    font-size: 12px;
+    color: #3c4043;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .menu-dropdown-item.highlight {
+    background: #e8f0fe;
+    color: #1a73e8;
+  }
+
+  /* UI preview */
+  .ui-preview {
+    background: var(--white); border: 1.5px solid var(--line);
+    border-radius: 12px; overflow: hidden; margin-top: 20px;
+  }
+  .ui-preview-header { background: var(--red); color: #fff; padding: 10px 16px; font-size: 13px; font-weight: 700; }
+  .ui-preview-body { padding: 16px 20px; }
+  .ui-field { margin-bottom: 14px; }
+  .ui-label { font-size: 11px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 5px; }
+  .ui-input-mock { border: 1.5px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: 12px; color: var(--ink-mid); background: var(--bg); font-family: 'DM Mono', monospace; }
+  .ui-btn-red { background: var(--red); color: #fff; border-radius: 7px; padding: 10px; font-size: 13px; font-weight: 700; width: 100%; text-align: center; margin-top: 4px; cursor: default; }
+
+  .result-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 16px; }
+  .result-table th { background: var(--grey); padding: 7px 10px; text-align: left; border-bottom: 2px solid var(--line); color: var(--ink-soft); font-weight: 700; font-size: 11px; white-space: nowrap; }
+  .result-table td { padding: 7px 10px; border-bottom: 1px solid var(--line); color: var(--ink-mid); vertical-align: middle; }
+  .result-table tr.nr td { background: #fff5f5; }
+  .result-table tr.ok td { background: #f7fff9; }
+  .score-badge { background: #fff3e0; color: #e65100; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 700; font-family: 'DM Mono', monospace; }
+  .score-zero { background: var(--grey); color: var(--ink-ghost); }
+
+  /* Optional section */
+  .optional-banner {
+    background: var(--ink); color: #fff;
+    border-radius: 10px 10px 0 0; padding: 16px 22px;
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 52px;
+  }
+  .optional-banner .opt-title { font-size: 15px; font-weight: 700; }
+  .optional-body {
+    background: var(--white);
+    border: 1.5px solid var(--line); border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 28px 24px 32px;
+  }
+
+  .tab-constraint { background: var(--bg); border: 1.5px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 14px; }
+  .tab-constraint-header { background: var(--grey); padding: 8px 14px; font-size: 11px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+  .tab-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .tab-row:last-child { border-bottom: none; }
+  .tab-name { font-family: 'DM Mono', monospace; font-size: 12px; background: var(--grey); border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; color: var(--red-dark); white-space: nowrap; flex-shrink: 0; }
+  .tab-desc { color: var(--ink-mid); line-height: 1.6; }
+
+  /* 每次使用流程 row */
+  .flow-row {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 14px; line-height: 1.7;
+    padding: 12px 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .flow-num {
+    background: var(--red); color: #fff;
+    border-radius: 50%; width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+  }
+  .flow-num.green { background: var(--green); }
+
+  .footer { text-align: center; padding: 32px 0 0; font-size: 12px; color: var(--ink-ghost); border-top: 1px solid var(--line); margin-top: 60px; }
+  .footer strong { color: var(--red); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 32px 20px 28px; }
+    .tool-row { flex-direction: column; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero：移除 badge，縮小上下留白 -->
+<div class="hero">
+  <h1>計分懲罰檢查工具</h1>
+  <p>一個由敏敏自製的 Chrome Extension，批次查詢賣家計分懲罰狀態，一鍵識別需要換品的賣家，大幅節省人工逐一查詢的時間。</p>
+</div>
+
+<div class="container">
+
+  <!-- 痛點：改為卡片風格 -->
+  <div class="pain-section">
+    <div class="section-label">這工具解決了什麼問題</div>
+    <div class="pain-card">
+      查詢賣家計分目前可以透過
+      <a href="https://bd-centre.shopee.com/data/operational/overview" target="_blank">BDC</a> 或
+      <a href="https://docs.google.com/spreadsheets/d/1rogP2EE7K54nui7zY6rQHSktF2SdK1xzyWr0LGoJFVM/edit?gid=1148999377#gid=1148999377" target="_blank">Seller Penalty</a>
+      查到計分數字，但兩個工具都無法顯示<strong>懲罰限制時間</strong>。看到賣家有計分後，還需要逐一切換到賣家儀表板確認限制解除日，再回到限時特賣表單判斷是否需要換品。管理賣家數量一多，這個流程非常耗時。
+    </div>
+  </div>
+
+  <!-- 工具組成 -->
+  <div style="margin-top: 48px;">
+    <div class="section-label">製作了 2 個工具</div>
+    <div class="tool-overview">
+      <div class="tool-overview-header">兩個元件，各自獨立使用</div>
+      <div class="tool-row">
+        <div class="tool-icon">🔍</div>
+        <div>
+          <div class="tool-row-title">Chrome Extension（查詢介面）<span class="badge-rec">推薦安裝</span></div>
+          <div class="tool-row-desc">批次輸入 Shop ID，查詢計分與限制狀態。結果可即時查看、下載 CSV 報表，或複製 JSON 供後續使用。</div>
+        </div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-icon">📊</div>
+        <div>
+          <div class="tool-row-title">Google Sheet + Apps Script（自動回填）<span class="badge-opt">可依個人需求選用</span></div>
+          <div class="tool-row-desc">將 Extension 複製的 JSON 貼入限時特賣入稿表，自動回填限制狀態、標示需換品項目、插入換品列、記錄限制時間。目前以 ACC 限時特賣入稿表為範本製作，有希望自動化的朋友可以使用。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Part 1: 安裝 -->
+  <div class="steps-section">
+    <div class="section-title"><span class="num">1</span>安裝步驟（只需一次）</div>
+    <div class="section-divider"></div>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">下載並解壓縮工具檔案</div>
+        <div class="step-desc">
+          點下方按鈕下載壓縮檔，存到電腦後<strong>解壓縮成資料夾</strong>。Chrome 要載入的是<strong>解壓縮後的資料夾</strong>，不是 zip 檔本身。
+          <br>
+          <a class="dl-btn" href="https://drive.google.com/file/d/1q9PmOovtjunjqrUSOE3DREfHAnIkQ7n8/view?usp=sharing" target="_blank">⬇️ 下載 shopee-penalty-extension.zip</a>
+          <div class="warn-box">⚠️ 資料夾存放位置之後不能移動或刪除，否則 Extension 會失效需重新安裝。建議放在不會誤刪的固定位置。</div>
+          <div class="info-box">💡 若已有舊版，建議先至 <code>chrome://extensions</code> 刪除舊版後再安裝新版。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">開啟 Chrome 擴充功能管理頁</div>
+        <div class="step-desc">Chrome 網址列輸入 <code>chrome://extensions</code>，按 Enter 進入。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">開啟「開發人員模式」</div>
+        <div class="step-desc">頁面右上角切換開關，打開「<strong>開發人員模式</strong>」（Developer mode）。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">載入擴充功能</div>
+        <div class="step-desc">
+          點「<strong>載入未封裝項目</strong>」（Load unpacked），選擇剛才解壓縮的資料夾，確認載入。成功後會看到「Shopee 計分懲罰檢查工具」出現在清單中。
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-title">固定到工具列（建議）</div>
+        <div class="step-desc">
+          Chrome 右上角點「<code>⋮</code>」→「<strong>更多工具</strong>」→「<strong>擴充功能</strong>」，找到「計分懲罰檢查工具」旁的 📌 圖示點一下，讓 🛡️ 固定在工具列上，之後就不用每次都進去擴充功能頁面找。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Part 2: 使用方式 -->
+  <div class="steps-section">
+    <div class="section-title"><span class="num">2</span>使用方式（每次查詢時）</div>
+    <div class="section-divider"></div>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">登入賣家儀表板，點擊工具圖示</div>
+        <div class="step-desc">
+          先確認已登入 <a href="https://agentaccount.seller.shopee.com/" target="_blank">賣家儀表板</a>（管理帳號），再點 Chrome 工具列上的 🛡️ 圖示開啟查詢介面。
+          <div class="warn-box">⚠️ 查詢過程中工具會在背景切換賣場，完成後請重新整理頁面，確保 Session 恢復正常。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">設定特賣曝光日期區間</div>
+        <div class="step-desc">輸入本次特賣的曝光起訖日期。工具判斷邏輯：<strong>懲罰解除日落在此區間內 = 需換品</strong>。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">貼入 Shop ID 清單</div>
+        <div class="step-desc">將要檢查的賣家 Shop ID 貼入文字框，支援每行一個、逗號分隔、空格分隔，重複 ID 自動去除。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">點「🔍 開始查詢」，等待完成</div>
+        <div class="step-desc">工具逐一查詢，進度條即時顯示。完成後<strong>需換品的賣家自動排到最上方</strong>。</div>
+      </div>
+    </div>
+
+    <!-- UI 示意 -->
+    <div class="ui-preview" style="margin-left: 56px;">
+      <div class="ui-preview-header">🛡️ 計分懲罰檢查工具</div>
+      <div class="ui-preview-body">
+        <div class="ui-field">
+          <div class="ui-label">特賣曝光日期區間</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div class="ui-input-mock" style="flex:1;">2026-06-10</div>
+            <span style="font-size:12px;color:var(--ink-ghost)">～</span>
+            <div class="ui-input-mock" style="flex:1;">2026-06-24</div>
+          </div>
+        </div>
+        <div class="ui-field">
+          <div class="ui-label">Shop ID 清單</div>
+          <div class="ui-input-mock" style="white-space:pre;line-height:1.8">12345678
+87654321
+11223344</div>
+        </div>
+        <div class="ui-btn-red">🔍 開始查詢</div>
+        <div style="margin-top:14px;background:#fff8f0;border:1.5px solid #ffd0b0;border-radius:7px;padding:8px 12px;font-size:12px;color:var(--ink-mid);">
+          共查 <strong style="color:var(--red)">3</strong> 個賣家｜<strong style="color:var(--red)">需換品：1 個</strong>｜正常：2 個
+        </div>
+        <table class="result-table">
+          <thead><tr><th>換品</th><th>Shop ID</th><th>賣場名稱</th><th>計分</th><th>解除日</th><th>剩餘</th></tr></thead>
+          <tbody>
+            <tr class="nr">
+              <td><span style="color:var(--red);font-weight:700;font-size:15px;">✓</span></td>
+              <td><span class="mono">12345678</span></td><td>美麗小舖</td>
+              <td><span class="score-badge">3分</span></td><td>2026-06-18</td><td>13天</td>
+            </tr>
+            <tr class="ok">
+              <td><span style="color:var(--green);font-weight:700;font-size:15px;">✗</span></td>
+              <td><span class="mono">87654321</span></td><td>時尚配件</td>
+              <td><span class="score-badge score-zero">0分</span></td><td>-</td><td>-</td>
+            </tr>
+            <tr class="ok">
+              <td><span style="color:var(--green);font-weight:700;font-size:15px;">✗</span></td>
+              <td><span class="mono">11223344</span></td><td>潮流女裝</td>
+              <td><span class="score-badge score-zero">0分</span></td><td>-</td><td>-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="step" style="margin-top: 28px;">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-title">下載報表或複製 JSON</div>
+        <div class="step-desc">
+          查詢完成後兩個按鈕解除鎖定：
+          <ul style="margin-top: 8px;">
+            <li><strong>⬇️ 下載計分報表</strong>：CSV 檔，含所有賣家的計分、解除日、剩餘天數。</li>
+            <li><strong>📋 複製 JSON</strong>：完整查詢結果，可貼入 Google Sheet 執行自動回填（見下方進階功能）。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 結果說明 -->
+  <div style="margin-top: 44px;">
+    <div class="section-label">查詢結果說明</div>
+    <div class="tool-overview">
+      <div class="tool-overview-header">欄位意義</div>
+      <div class="tool-row">
+        <div class="tool-icon">✓</div>
+        <div>
+          <div class="tool-row-title" style="color:var(--red)">✓ 需換品</div>
+          <div class="tool-row-desc">懲罰解除日落在曝光區間內，特賣期間仍在懲罰中，需安排換品。</div>
+        </div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-icon" style="background:#f0fff5;">✗</div>
+        <div>
+          <div class="tool-row-title" style="color:var(--green)">✗ 正常 / 無懲罰</div>
+          <div class="tool-row-desc">無需換品。無計分、或解除日在曝光區間結束前就解除。</div>
+        </div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-icon" style="background:var(--grey);">－</div>
+        <div>
+          <div class="tool-row-title" style="color:var(--ink-soft)">－ 查詢失敗</div>
+          <div class="tool-row-desc">網路問題或 Session 切換超時，建議重新查詢。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 進階：Google Sheet ── -->
+  <div class="optional-banner">
+    <div style="font-size:24px;">📊</div>
+    <div><div class="opt-title">進階功能：Google Sheet 自動回填</div></div>
+    <span class="badge-opt" style="margin-left:auto;font-size:11px;padding:4px 10px;">可依個人需求選用</span>
+  </div>
+  <div class="optional-body">
+
+    <p style="font-size:14px;color:var(--ink-mid);margin-bottom:28px;line-height:1.75;">
+      Extension 查詢完成後，將結果 JSON 貼入 Google Sheet，由 Apps Script 自動完成：回填限制狀態、插入換品列（黃底）、業務填入換品商品名稱後自動變綠底「已換」、寫入計分懲罰 Log。
+    </p>
+
+    <div class="section-label">安裝步驟（只需一次）</div>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">開啟你的 Google Sheet</div>
+        <div class="step-desc">開啟你要搭配使用的限時特賣入稿表 Google Sheet。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">進入 Apps Script 編輯器</div>
+        <div class="step-desc">
+          上方選單點「<strong>擴充功能</strong>」→「<strong>Apps Script</strong>」，會開啟一個新的編輯器視窗。
+          <!-- Google Sheet 選單示意圖 -->
+          <div class="menu-mockup">
+            <div class="menu-bar">
+              <span class="menu-item">檔案</span>
+              <span class="menu-item">編輯</span>
+              <span class="menu-item">查看</span>
+              <span class="menu-item">插入</span>
+              <span class="menu-item">格式</span>
+              <span class="menu-item">資料</span>
+              <span class="menu-item">工具</span>
+              <span class="menu-item active">擴充功能</span>
+              <span class="menu-item">說明</span>
+            </div>
+            <div style="padding: 6px 0; background:#fff; border: 1px solid #dadce0; border-radius: 0 0 4px 4px; display:inline-block; min-width:180px; margin-left: 112px; box-shadow: 0 2px 8px rgba(0,0,0,.15);">
+              <div class="menu-dropdown-item highlight">📜 Apps Script</div>
+              <div class="menu-dropdown-item" style="color:#aaa;">外掛程式</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">貼入程式碼</div>
+        <div class="step-desc">
+          編輯器左側點「<strong>Code.gs</strong>」，將裡面的預設內容<strong>全部刪除</strong>，再開啟下方連結複製程式碼後貼入。
+          <br>
+          <a class="dl-btn" href="https://docs.google.com/document/d/1mTCwc_g5oTVsLYJ60GicLwTkcW6TrweYS32gfJJ1KNQ/edit?usp=drive_link" target="_blank">📄 開啟 Apps Script 程式碼文件</a>
+          <div class="info-box">💡 開啟後按 <code>Ctrl + A</code> 全選，再按 <code>Ctrl + C</code> 複製，回到 Apps Script 編輯器貼上即可。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">儲存並授權</div>
+        <div class="step-desc">
+          按 <code>Ctrl + S</code> 儲存。第一次執行時 Google 會要求授權，點「<strong>審查權限</strong>」→ 選擇你的帳號 → 點「<strong>允許</strong>」即可。
+          <div class="info-box">💡 授權只需一次。如果看到「這個應用程式未經 Google 驗證」的警告，點「進階」→「前往（不安全）」繼續即可，這是自製的內部工具，不是上架的公開應用程式。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-title">設定你要查詢的主資料 Tab 名稱</div>
+        <div class="step-desc">
+          回到 Google Sheet，上方選單會出現「<strong>🛡️ 計分懲罰工具</strong>」。點「<strong>⚙ 設定主資料 Tab</strong>」，輸入你希望工具對比的主資料 Tab 分頁名稱，儲存後工具就知道要查哪一張表。
+          <div class="warn-box">⚠️ 主資料表的表頭列必須包含 <code>shop id</code> 和 <code>曝光時間</code> 這兩個欄位名稱，工具才能正確識別資料。其他欄位自由設計。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 每次使用流程 -->
+    <div class="section-label" style="margin-top: 32px;">每次使用流程</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+      <div class="flow-row">
+        <span class="flow-num">1</span>
+        <span>在賣家儀表板使用 Extension 查詢完成後，點「<strong>📋 複製 JSON</strong>」</span>
+      </div>
+      <div class="flow-row">
+        <span class="flow-num">2</span>
+        <span>切換到限時特賣入稿表 → 點選「<code>懲罰查詢暫存</code>」Tab → 點 A1 格 → <code>Ctrl + V</code> 貼上</span>
+      </div>
+      <div class="flow-row">
+        <span class="flow-num">3</span>
+        <span>點上方選單「<strong>🛡️ 計分懲罰工具</strong>」→「<strong>▶ 執行回填</strong>」</span>
+      </div>
+      <div class="flow-row">
+        <span class="flow-num">4</span>
+        <span>等待完成提示，<code>Ctrl + F</code> 搜尋「待換品」找到所有需換品的列。</span>
+      </div>
+      <div class="flow-row">
+        <span class="flow-num green">5</span>
+        <span>業務補填換品商品名稱後，換品列<strong>自動變綠底、狀態自動更新為「已換」</strong>。</span>
+      </div>
+    </div>
+
+  </div><!-- /optional-body -->
+
+  <div class="footer">
+    計分懲罰檢查工具 · 由 <strong>ming.chan@shopee.com</strong> 製作
+  </div>
+
+</div><!-- /container -->
+</body>
+</html>
